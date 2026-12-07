@@ -47,12 +47,20 @@ function render({ model, el }) {
   return withCleanup(el, (signal) => {
     const style = htmlElement("style", {
       text: `${widgetStyles}
+        .le-shell .cw-plot { min-height: 390px; }
         .le-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-        .le-table th, .le-table td { padding: .25rem .4rem; border-bottom: 1px solid var(--cw-border); text-align: right; }
+        .le-table th, .le-table td { padding: .35rem .4rem; border-bottom: 1px solid var(--cw-border); text-align: center; }
+        .le-table th:first-child, .le-table td:first-child { text-align: right; }
+        .le-sample { display: grid; gap: .1rem; }
+        .le-sample small { color: var(--cw-muted); font-size: .78rem; }
+        .le-table tr[data-closest="true"] { background: var(--cw-blue-soft); font-weight: 700; }
+        @container (max-width: 650px) {
+          .le-shell .cw-plot { min-height: 330px; }
+        }
       `,
     });
     const shell = htmlElement("section", {
-      class: "calc-widget",
+      class: "calc-widget le-shell",
       "aria-label": "Limit explorer",
     });
     const layout = htmlElement("div", { class: "cw-layout" });
@@ -70,26 +78,35 @@ function render({ model, el }) {
     select.value = EXAMPLES[model.get("example")] ? model.get("example") : "hole";
     label.append(select);
 
-    const zoomOutput = htmlElement("output", { text: "0.500" });
+    const zoomOutput = htmlElement("output", { text: "0.100 away" });
     const zoom = htmlElement("input", {
       type: "range",
       min: "0",
       max: "4",
       step: "1",
-      value: "1",
-      "aria-label": "Approach distance",
+      value: String(model.get("closeness") ?? 2),
+      "aria-label": "Add values closer to x equals 1",
     });
     const zoomLabel = htmlElement("label");
     zoomLabel.append(
       htmlElement("span", { class: "cw-row" }, [
-        htmlElement("span", { text: "Closest table distance" }),
+        htmlElement("span", { text: "Add values closer to x = 1" }),
         zoomOutput,
       ]),
       zoom,
     );
     const table = htmlElement("table", { class: "le-table", "aria-label": "Values near x equals 1" });
     const readout = htmlElement("div", { class: "cw-readout", "aria-live": "polite" });
-    panel.append(label, zoomLabel, table, readout);
+    panel.append(
+      label,
+      zoomLabel,
+      htmlElement("p", {
+        class: "cw-help",
+        text: "Read downward as d shrinks. Compare the left and right outputs to see whether they approach the same number.",
+      }),
+      table,
+      readout,
+    );
 
     const { sx, sy } = drawAxes(plot, { xMin: -1, xMax: 3, yMin: -2, yMax: 5 });
     const distances = [1, 0.5, 0.1, 0.01, 0.001];
@@ -98,7 +115,8 @@ function render({ model, el }) {
       const example = EXAMPLES[select.value];
       const closestIndex = Number(zoom.value);
       const shown = distances.slice(0, closestIndex + 1);
-      zoomOutput.textContent = shown.at(-1).toFixed(3);
+      const closestDistance = shown.at(-1);
+      zoomOutput.textContent = `${closestDistance.toFixed(3)} away`;
       plot.querySelectorAll("[data-dynamic]").forEach((node) => node.remove());
       plot.append(svgElement("path", {
         class: "cw-curve",
@@ -119,28 +137,40 @@ function render({ model, el }) {
       }
       table.replaceChildren();
       const header = htmlElement("tr");
-      for (const text of ["x < 1", "f(x)", "x > 1", "f(x)"]) {
+      for (const text of ["Distance d", "Left: x = 1 − d", "Right: x = 1 + d"]) {
         header.append(htmlElement("th", { text }));
       }
       table.append(header);
-      for (const distance of shown) {
+      for (const [index, distance] of shown.entries()) {
         const values = sampleNear(select.value, 1, distance);
         const row = htmlElement("tr");
-        for (const value of [
-          1 - distance,
-          values.left,
-          1 + distance,
-          values.right,
-        ]) {
-          row.append(htmlElement("td", { text: value.toFixed(4) }));
-        }
+        if (index === shown.length - 1) row.dataset.closest = "true";
+        row.append(
+          htmlElement("td", { text: distance.toFixed(3) }),
+          htmlElement("td", {}, [
+            htmlElement("span", { class: "le-sample" }, [
+              htmlElement("small", { text: `x = ${(1 - distance).toFixed(4)}` }),
+              htmlElement("span", { text: `f(x) = ${values.left.toFixed(4)}` }),
+            ]),
+          ]),
+          htmlElement("td", {}, [
+            htmlElement("span", { class: "le-sample" }, [
+              htmlElement("small", { text: `x = ${(1 + distance).toFixed(4)}` }),
+              htmlElement("span", { text: `f(x) = ${values.right.toFixed(4)}` }),
+            ]),
+          ]),
+        );
         table.append(row);
       }
       const left = example.leftLimit === null ? "does not settle" : example.leftLimit;
       const right = example.rightLimit === null ? "does not settle" : example.rightLimit;
+      const closest = sampleNear(select.value, 1, closestDistance);
       readout.innerHTML =
-        `<strong>From the left:</strong> ${left}<br>` +
-        `<strong>From the right:</strong> ${right}<br>${example.note}`;
+        `<strong>Closest pair:</strong> f(${(1 - closestDistance).toFixed(4)}) = ` +
+        `${closest.left.toFixed(4)} and f(${(1 + closestDistance).toFixed(4)}) = ` +
+        `${closest.right.toFixed(4)}.<br>` +
+        `<strong>What the table suggests:</strong> left side ${left}; right side ${right}.<br>` +
+        example.note;
     };
 
     select.addEventListener("change", update, { signal });

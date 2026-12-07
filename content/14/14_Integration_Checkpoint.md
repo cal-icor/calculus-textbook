@@ -1,23 +1,15 @@
 (integration-checkpoint)=
 # 14. Integration Checkpoint
 
-This section is a pause for consolidation. It introduces no new technique.
-Use it to connect limits, derivatives, antiderivatives, and definite
-integrals before applying integration to geometric models.
+This checkpoint connects limits, derivatives, antiderivatives, and definite
+integrals before the geometric applications in section 15.
 
 ## 14.1 One chain of ideas
 
-The first half of calculus follows a connected progression:
+Main ideas, in order:
 
-$$
-\text{average change}
-\longrightarrow
-\text{limit}
-\longrightarrow
-\text{instantaneous change}
-\longrightarrow
-\text{accumulated change}.
-$$
+**Average change** → **limit** → **instantaneous change** → **accumulated
+change**
 
 - A derivative is a limit of average rates.
 - An antiderivative reverses a derivative.
@@ -43,22 +35,22 @@ Before calculating, ask:
    accumulation?
 2. Does the question ask for a function, a number, or a rate with units?
 3. Which hypotheses or domain restrictions matter?
-4. What representation—formula, graph, table, or context—contains the needed
+4. Which representation (formula, graph, table, or context) contains the needed
    information?
 
-## 14.4 Short synthesis examples
+## 14.4 Worked links
 
-**From position to velocity.** If $s(t)=t^3-3t$, then
+Position to velocity. If $s(t)=t^3-3t$, then
 $v(t)=3t^2-3$.
 
-**From velocity to displacement.**
+Velocity to displacement.
 
 $$
 \int_0^2(3t^2-3)\,dt
 =\left[t^3-3t\right]_0^2=2.
 $$
 
-**From velocity to total distance.** Since $v(t)=0$ at $t=1$, split the
+Velocity to total distance. Since $v(t)=0$ at $t=1$, split the
 integral there and integrate $|v(t)|$.
 
 ## 14.5 Readiness for applications

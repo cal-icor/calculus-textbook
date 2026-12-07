@@ -2,8 +2,8 @@
 # 3. Limits at a Point
 
 Calculus begins with a question about motion: how can we describe velocity at
-a single instant? The key is to study what happens over shorter and shorter
-time intervals. That same idea leads to limits.
+a single instant? We approach it by studying shorter and shorter time
+intervals. That same idea leads to limits.
 
 ## 3.1 From average to instantaneous velocity
 
@@ -27,7 +27,7 @@ $$
 $$
 
 when values of $f(x)$ can be made as close as desired to $L$ by taking $x$
-sufficiently close—but not necessarily equal—to $a$.
+sufficiently close to $a$, without requiring $x=a$.
 
 The value $f(a)$ does not decide the limit. A function may have:
 
@@ -42,7 +42,7 @@ nearby behavior; a filled point records the actual function value.
 {"example": "hole", "a": 1}
 ```
 
-### Read the figure
+### Questions for the limit graph
 
 1. For the removable-hole example, what number do the left and right tables
    approach? Does the filled point change that answer?
@@ -86,8 +86,4 @@ Tables provide evidence, not proof. A graph can hide behavior between sampled
 points, and a finite list can never show what happens for every sufficiently
 close input.
 
-## 3.5 What to carry forward
-
-A limit describes nearby behavior. It is not substitution, and it is not the
-same as the function value. Keeping those ideas separate will make continuity
-and derivatives much clearer.
+\n

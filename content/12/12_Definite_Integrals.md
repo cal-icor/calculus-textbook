@@ -30,7 +30,7 @@ $$
 {"family": "quadratic", "method": "midpoint", "n": 8}
 ```
 
-### Read the figure
+### Questions for the Riemann sums
 
 1. Compare left, right, and midpoint sums for the same number of rectangles.
 2. Increase $n$. Which visual error shrinks?
@@ -110,8 +110,4 @@ $$
 Integrating velocity in miles per hour over hours produces miles. Unit
 analysis is often the fastest way to detect an incorrect interpretation.
 
-## 12.6 What to carry forward
-
-The definite integral is a limit of sums and a measure of net accumulation.
-The Fundamental Theorem of Calculus will connect this accumulation back to
-antiderivatives.
+\n

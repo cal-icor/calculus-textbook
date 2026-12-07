@@ -35,7 +35,7 @@ function render({ model, el }) {
   return withCleanup(el, (signal) => {
     const style = htmlElement("style", {
       text: `${widgetStyles}
-        .su-map { display: grid; gap: .65rem; min-height: 270px; align-content: center; }
+        .su-map { display: grid; gap: .65rem; align-content: start; }
         .su-step { padding: .75rem 1rem; border: 1px solid var(--cw-border); border-radius: 8px; }
         .su-step strong { display: block; color: var(--cw-blue); margin-bottom: .2rem; }
         .su-arrow { color: var(--cw-muted); text-align: center; }

@@ -40,10 +40,10 @@ by its vertical extent.
 Suppose a car travels at a constant $50$ miles per hour. Its distance after
 $t$ hours can be represented in several equivalent ways:
 
-- **words:** distance is fifty times elapsed time;
-- **formula:** $d(t)=50t$;
-- **table:** $(0,0),(1,50),(2,100),\ldots$;
-- **graph:** a line through the origin with slope $50$.
+- Words: distance is fifty times elapsed time;
+- Formula: $d(t)=50t$;
+- Table: $(0,0),(1,50),(2,100),\ldots$;
+- Graph: a line through the origin with slope $50$.
 
 Each view makes different information easy to see. A formula supports exact
 calculation, a graph shows global behavior, and a table highlights selected
@@ -74,7 +74,7 @@ compare the transformed graph with its parent.
 {"family": "quadratic", "a": 1, "b": 1, "h": 0, "k": 0}
 ```
 
-### Read the figure
+### Questions for the transformation
 
 1. Set $h=2$. Why does $f(x-2)$ move to the right?
 2. Compare $a=2$ and $a=\frac12$. Which graph has the larger output magnitude?
@@ -103,9 +103,4 @@ $$
 and this expression inherits the restriction $x\ge0$ from the inner square
 root. In general, $f\circ g$ and $g\circ f$ are different functions.
 
-## 1.5 What to carry forward
-
-Calculus studies how outputs respond when inputs change. That work depends on
-being able to move among formulas, graphs, tables, and contexts—and on
-tracking domain restrictions throughout every transformation and
-composition.
+\n

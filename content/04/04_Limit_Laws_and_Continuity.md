@@ -67,6 +67,13 @@ $$
 which shows that $\lim_{x\to0}x\sin(1/x)=0$ even though $\sin(1/x)$ oscillates
 infinitely often.
 
+```{anywidget} ../_widgets/squeeze_theorem.js
+{"window": 2}
+```
+
+Move the window toward zero. The oscillations continue, but the two green
+bounds leave them less and less vertical room.
+
 ## 4.4 Making “close” precise
 
 The statement
@@ -134,7 +141,7 @@ verifies that the choice works.
 {"function": "linear", "epsilon": 1, "delta": 0.5}
 ```
 
-### Read the figure
+### Questions for the epsilon-delta graph
 
 1. For the linear example, reduce $\varepsilon$. How must $\delta$ respond?
 2. Choose the quadratic example. Why does the same $\delta$ not work equally
@@ -163,8 +170,4 @@ some $c$ in $(a,b)$ with $f(c)=0$.
 The theorem guarantees existence, not a formula for $c$, and continuity on
 the whole interval is essential.
 
-## 4.7 What to carry forward
-
-Limit laws are efficient only after existence has been considered. The
-precise definition explains what a limit claim promises, while continuity
-identifies when limits and function values agree.
+\n

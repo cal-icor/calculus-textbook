@@ -31,7 +31,40 @@ export const widgetStyles = `
     border: 1px solid var(--pst-color-border, var(--cw-border));
     border-radius: 12px;
     padding: 1rem;
+    min-width: 0;
+    container-type: inline-size;
     font-family: var(--pst-font-family-base, system-ui, sans-serif);
+  }
+  .cw-toolbar { display: flex; justify-content: flex-end; margin-bottom: .35rem; }
+  .cw-expand {
+    min-height: 2.2rem;
+    border: 1px solid #8c9aac;
+    border-radius: 6px;
+    padding: .35rem .65rem;
+    color: inherit;
+    background: var(--pst-color-background, #fff);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .cw-expand:hover { border-color: var(--cw-blue); }
+  .cw-expand:focus-visible { outline: 3px solid #f0a202; outline-offset: 2px; }
+  .calc-widget:fullscreen,
+  .calc-widget.cw-expanded {
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    margin: 0;
+    max-width: none;
+    overflow: auto;
+    border-radius: 0;
+    padding: 1.5rem;
+    background: var(--pst-color-background, #fff);
+  }
+  .calc-widget.cw-expanded {
+    position: fixed;
+    inset: 1rem;
+    z-index: 1000;
   }
   .cw-layout {
     display: grid;
@@ -39,6 +72,7 @@ export const widgetStyles = `
     gap: 1.1rem;
     align-items: center;
   }
+  .cw-layout > * { min-width: 0; }
   .cw-panel { display: grid; gap: .8rem; align-content: start; }
   .cw-panel h3 { margin: 0; font-size: 1.05rem; }
   .cw-panel label { display: grid; gap: .3rem; font-weight: 650; }
@@ -50,6 +84,7 @@ export const widgetStyles = `
     color: inherit;
     background: var(--pst-color-background, #fff);
     font: inherit;
+    max-width: 100%;
   }
   .cw-panel button { cursor: pointer; font-weight: 650; }
   .cw-panel button:hover, .cw-panel select:hover { border-color: var(--cw-blue); }
@@ -67,7 +102,8 @@ export const widgetStyles = `
   .cw-accent { fill: none; stroke: var(--cw-red); stroke-width: 2.5; }
   .cw-secondary { fill: none; stroke: var(--cw-green); stroke-width: 2.5; }
   .cw-point { fill: var(--cw-red); stroke: white; stroke-width: 2.5; }
-  .cw-label { fill: currentColor; font-size: 12px; }
+  .cw-label, .cw-tick { fill: currentColor; font-size: 12px; }
+  .cw-tick { font-size: 10px; font-variant-numeric: tabular-nums; }
   .cw-readout {
     padding: .75rem;
     border-radius: 8px;
@@ -77,6 +113,10 @@ export const widgetStyles = `
   }
   .cw-help { margin: 0; color: var(--pst-color-text-muted, var(--cw-muted)); font-size: .9rem; }
   .cw-row { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: center; }
+  @container (max-width: 650px) {
+    .cw-layout { grid-template-columns: 1fr; }
+    .cw-plot { min-height: 300px; }
+  }
   @media (max-width: 700px) {
     .cw-layout { grid-template-columns: 1fr; }
     .cw-plot { min-height: 280px; }
@@ -91,6 +131,8 @@ export const widgetStyles = `
     }
     .cw-grid { stroke: #303c4e; }
     .cw-panel select, .cw-panel button { background: #202938; border-color: #617087; }
+    .cw-expand { background: #202938; border-color: #617087; }
+    .calc-widget:fullscreen, .calc-widget.cw-expanded { background: #151b26; }
   }
 `;
 
@@ -140,6 +182,35 @@ export function drawAxes(svg, bounds = { xMin: -5, xMax: 5, yMin: -5, yMax: 5 })
   if (yMin <= 0 && yMax >= 0) {
     svg.append(svgElement("line", { class: "cw-axis", x1: 35, y1: sy(0), x2: 445, y2: sy(0) }));
   }
+  const xAxisY = yMin <= 0 && yMax >= 0 ? sy(0) : 300;
+  const yAxisX = xMin <= 0 && xMax >= 0 ? sx(0) : 40;
+  for (let value = Math.ceil(xMin); value <= Math.floor(xMax); value += 1) {
+    if (value === 0) continue;
+    const label = svgElement("text", {
+      class: "cw-tick",
+      x: sx(value),
+      y: Math.min(324, xAxisY + 15),
+      "text-anchor": "middle",
+    });
+    label.textContent = String(value);
+    svg.append(label);
+  }
+  for (let value = Math.ceil(yMin); value <= Math.floor(yMax); value += 1) {
+    if (value === 0) continue;
+    const label = svgElement("text", {
+      class: "cw-tick",
+      x: Math.max(12, yAxisX - 7),
+      y: sy(value) + 3,
+      "text-anchor": "end",
+    });
+    label.textContent = String(value);
+    svg.append(label);
+  }
+  const xLabel = svgElement("text", { class: "cw-label", x: 448, y: xAxisY - 7 });
+  xLabel.textContent = "x";
+  const yLabel = svgElement("text", { class: "cw-label", x: yAxisX + 8, y: 30 });
+  yLabel.textContent = "y";
+  svg.append(xLabel, yLabel);
   return { sx, sy };
 }
 
@@ -160,7 +231,67 @@ export function pathForFunction(fn, sx, sy, xMin, xMax, step = 0.03) {
 
 export function withCleanup(el, build) {
   const controller = new AbortController();
+  const { signal } = controller;
   el.replaceChildren();
-  build(controller.signal);
+  build(signal);
+  const shell = el.querySelector(".calc-widget");
+  if (shell) {
+    const toolbar = htmlElement("div", { class: "cw-toolbar" });
+    const expand = htmlElement("button", {
+      class: "cw-expand",
+      type: "button",
+      text: "Expand demo",
+      "aria-pressed": "false",
+    });
+    toolbar.append(expand);
+    shell.prepend(toolbar);
+    const enterFallback = () => {
+      shell.classList.add("cw-expanded");
+      if (typeof shell.showPopover === "function") {
+        shell.setAttribute("popover", "manual");
+        try {
+          shell.showPopover();
+        } catch {
+          // Fixed positioning remains available when the top layer is unavailable.
+        }
+      }
+    };
+    const exitFallback = () => {
+      if (typeof shell.hidePopover === "function" && shell.matches(":popover-open")) {
+        shell.hidePopover();
+      }
+      shell.removeAttribute("popover");
+      shell.classList.remove("cw-expanded");
+    };
+    const updateButton = () => {
+      const expanded = document.fullscreenElement === shell || shell.classList.contains("cw-expanded");
+      expand.textContent = expanded ? "Exit expanded view" : "Expand demo";
+      expand.setAttribute("aria-pressed", String(expanded));
+    };
+    expand.addEventListener("click", async () => {
+      if (document.fullscreenElement === shell) {
+        await document.exitFullscreen();
+      } else if (shell.classList.contains("cw-expanded")) {
+        exitFallback();
+      } else if (shell.requestFullscreen) {
+        try {
+          await shell.requestFullscreen();
+        } catch {
+          enterFallback();
+        }
+      } else {
+        enterFallback();
+      }
+      updateButton();
+    }, { signal });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && shell.classList.contains("cw-expanded")) {
+        exitFallback();
+        updateButton();
+      }
+    }, { signal });
+    signal.addEventListener("abort", exitFallback, { once: true });
+    document.addEventListener("fullscreenchange", updateButton, { signal });
+  }
   return () => controller.abort();
 }

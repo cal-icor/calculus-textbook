@@ -42,7 +42,7 @@ Their slopes are negative reciprocals whenever both are defined.
 {"angle": 45, "radius": 5}
 ```
 
-### Read the figure
+### Questions for the implicit curve
 
 1. What happens to $\frac{dy}{dx}$ as the point approaches $(5,0)$?
 2. Where are the horizontal tangents? How does the formula identify them?
@@ -128,8 +128,4 @@ Higher derivatives can also be found implicitly. Differentiate the first
 derivative relationship again, remembering that every occurrence of $y$
 still depends on $x$.
 
-## 7.7 What to carry forward
-
-Implicit and inverse differentiation extend the rules from section 6 to
-relations that are not presented as explicit formulas. The essential move is
-to identify every hidden composition before differentiating.
+\n

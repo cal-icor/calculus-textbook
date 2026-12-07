@@ -1,9 +1,8 @@
 (function-families-and-inverses)=
 # 2. Function Families and Inverses
 
-Recognizing a function family helps us predict shape, end behavior, and the
-algebra that will be useful. This section compares the families that appear
-most often in calculus and then studies how functions can be reversed.
+Recognizing a function family helps us predict shape, end behavior, and useful
+algebra. We compare common families, then look at inverse functions.
 
 ## 2.1 Polynomial and power functions
 
@@ -41,6 +40,14 @@ $$
 Their outputs repeat even as the input continues to increase. Periodicity is
 why unrestricted sine and cosine do not have inverse functions.
 
+```{anywidget} ../_widgets/function_families.js
+{"family": "exponential", "x": 1}
+```
+
+Use the selector to compare the graphs. Pay attention to what the graph can
+show at once: symmetry for powers, repeated waves for sine, and multiplicative
+growth for an exponential.
+
 ## 2.3 When does an inverse exist?
 
 An inverse function must undo the original function:
@@ -60,7 +67,7 @@ one-to-one function.
 {"family": "quadratic"}
 ```
 
-### Read the figure
+### Questions for the inverse graph
 
 1. Why does $x^2$ fail the horizontal line test on all real numbers?
 2. Restrict its domain to $x\ge0$. How does that choice determine the
@@ -103,8 +110,4 @@ $$
 The restriction is part of the definition, not an inconvenience. Similar
 choices define $\arccos$ and $\arctan$.
 
-## 2.6 What to carry forward
-
-Function families supply the examples and models of calculus. Their domains,
-ranges, symmetry, periodicity, and inverse relationships will determine which
-limits and derivatives are possible.
+\n

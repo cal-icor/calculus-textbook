@@ -141,7 +141,7 @@ its layers, and reveal the corresponding derivative rule.
 {"example": "chain"}
 ```
 
-### Read the figure
+### Questions for the rule explorer
 
 1. In a product, identify which term records the change in the first factor
    and which records the change in the second.
@@ -191,8 +191,4 @@ A derivative can be checked in several ways:
   behavior; and
 - simplify only after the rule has been applied correctly.
 
-## 6.7 What to carry forward
-
-Differentiation is not a list of disconnected formulas. It is a small set of
-rules organized by expression structure, all grounded in the derivative
-limit.
+\n

@@ -37,7 +37,7 @@ says that at least one instantaneous rate matches it.
 {"family": "quadratic", "a": -1, "b": 2}
 ```
 
-### Read the figure
+### Questions for the secant and tangent graph
 
 1. Move the endpoints and compare the secant slope with the parallel tangent.
 2. For the cubic example, can more than one point satisfy the conclusion?
@@ -106,7 +106,4 @@ Before using L'Hôpital's Rule:
 3. confirm that the hypotheses apply; and
 4. check the new limit after differentiating.
 
-## 9.7 What to carry forward
-
-The derivative theorems require hypotheses before conclusions. L'Hôpital's
-Rule follows the same pattern: classify the limit first, then choose a method.
+\n

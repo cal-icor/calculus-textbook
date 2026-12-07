@@ -25,7 +25,7 @@ The constant of integration records information that differentiation erased.
 {"family": "linear", "constant": 0}
 ```
 
-### Read the figure
+### Questions for the antiderivative graph
 
 1. Change $C$. What changes in the antiderivative graph? What does not?
 2. Compare tangent slopes at the same $x$ for several values of $C$.
@@ -86,7 +86,7 @@ $$
 Total distance is different. It counts motion in either direction and
 requires splitting at times when velocity changes sign.
 
-## 11.5 Previewing area with rectangles
+## 11.5 Area approximations with rectangles
 
 Area under a curved graph can be approximated by rectangles. On each small
 interval, choose a height from the function and multiply by the interval
@@ -95,8 +95,4 @@ width.
 Adding more, narrower rectangles usually improves the approximation. The
 limit of this process defines the definite integral in the next section.
 
-## 11.6 What to carry forward
-
-An indefinite integral represents a family of functions. Initial data select
-one member; definite integrals will instead represent accumulated change over
-an interval.
+\n

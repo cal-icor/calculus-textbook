@@ -55,6 +55,19 @@ $$
 
 The natural logarithm is $\ln x=\log_e x$.
 
+The graph makes the inverse relationship visible. A point $(x,b^x)$ on the
+exponential graph becomes $(b^x,x)$ on the logarithm graph.
+
+```{anywidget} ../_widgets/exponential_log.js
+{"base": "2", "x": 1}
+```
+
+### Questions for the graphs
+
+1. Change the base. Which features stay the same?
+2. Move $x$ and compare the two highlighted points.
+3. Why does the logarithm graph appear only for positive inputs?
+
 ## Logarithm rules
 
 For $x>0$ and $y>0$,
@@ -76,14 +89,14 @@ $\log_b(x+y)\ne\log_bx+\log_by$ in general.
 
 ## Quick practice
 
-1. Rewrite $8^{2/3}$ using a root and evaluate it.
-2. Solve $3^{x+1}=27$.
-3. Expand $\ln\left(\frac{x^2\sqrt y}{z}\right)$ for $x,y,z>0$.
-4. Solve $\ln x=2$.
-
-```{dropdown} Answers
-1. $(\sqrt[3]{8})^2=4$
-2. $x=2$
-3. $2\ln x+\frac12\ln y-\ln z$
-4. $x=e^2$
+```{anywidget} ../_widgets/knowledge_check.js
+{
+  "label": "Exponent and logarithm practice",
+  "questions": [
+    {"type": "select", "prompt": "Rewrite 8^(2/3) using a root and evaluate it.", "options": [{"value": "a", "label": "(∛8)² = 4"}, {"value": "b", "label": "√(8³) = 16"}, {"value": "c", "label": "2∛8 = 4"}], "answer": "a"},
+    {"type": "text", "prompt": "Solve 3^(x + 1) = 27 for x.", "placeholder": "x = __", "accepted": ["2", "x=2"]},
+    {"type": "select", "prompt": "Expand ln(x²√y/z), where x, y, z > 0.", "options": [{"value": "a", "label": "2 ln x + ½ ln y − ln z"}, {"value": "b", "label": "2 ln x + 2 ln y − ln z"}, {"value": "c", "label": "ln x² + ln y − ln z"}], "answer": "a"},
+    {"type": "text", "prompt": "Solve ln x = 2.", "placeholder": "x = __", "accepted": ["e^2", "e²", "x=e^2", "x=e²"]}
+  ]
+}
 ```

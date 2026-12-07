@@ -58,16 +58,16 @@ implication matter.
 
 ## Quick practice
 
-Choose $=$, $\Rightarrow$, or $\Leftrightarrow$ where appropriate.
+Choose the relationship that makes each statement correct.
 
-1. $x=3\ \_\_\_\_ \ x^2=9$
-2. $x^2=9\ \_\_\_\_ \ x=3\text{ or }x=-3$
-3. $2(x+4)\ \_\_\_\_ \ 2x+8$
-4. $x>4\ \_\_\_\_ \ x>0$
-
-```{dropdown} Answers
-1. $\Rightarrow$
-2. $\Leftrightarrow$
-3. $=$
-4. $\Rightarrow$
+```{anywidget} ../_widgets/knowledge_check.js
+{
+  "label": "Equality, implication, and equivalence check",
+  "questions": [
+    {"type": "select", "prompt": "x = 3 ____ x² = 9", "options": [{"value": "=", "label": "="}, {"value": "implies", "label": "⇒"}, {"value": "equivalent", "label": "⇔"}], "answer": "implies"},
+    {"type": "select", "prompt": "x² = 9 ____ x = 3 or x = −3", "options": [{"value": "=", "label": "="}, {"value": "implies", "label": "⇒"}, {"value": "equivalent", "label": "⇔"}], "answer": "equivalent"},
+    {"type": "select", "prompt": "2(x + 4) ____ 2x + 8", "options": [{"value": "=", "label": "="}, {"value": "implies", "label": "⇒"}, {"value": "equivalent", "label": "⇔"}], "answer": "="},
+    {"type": "select", "prompt": "x > 4 ____ x > 0", "options": [{"value": "=", "label": "="}, {"value": "implies", "label": "⇒"}, {"value": "equivalent", "label": "⇔"}], "answer": "implies"}
+  ]
+}
 ```

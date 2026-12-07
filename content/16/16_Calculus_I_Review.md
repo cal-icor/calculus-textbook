@@ -1,7 +1,7 @@
 (calculus-i-review)=
 # 16. Calculus I Review
 
-Calculus I is organized around two complementary questions:
+Calculus I asks two questions:
 
 1. How fast is a quantity changing now?
 2. How much change has accumulated over an interval?
@@ -66,7 +66,7 @@ You should be able to:
 - recognize substitution as the reverse chain rule; and
 - construct area and volume integrals from representative slices.
 
-## 16.4 A method-selection routine
+## 16.4 Problem-solving steps
 
 For any unfamiliar problem:
 
@@ -91,7 +91,6 @@ Practice explaining these links without relying on a formula sheet:
 
 ## 16.6 Final perspective
 
-Calculus is not a catalog of symbolic techniques. It is a language for
-describing local change, global accumulation, and the relationship between
-them. A successful solution makes that meaning visible alongside the
+Calculus describes local change, accumulated change, and the connection
+between them. A complete solution shows that meaning alongside the
 calculation.

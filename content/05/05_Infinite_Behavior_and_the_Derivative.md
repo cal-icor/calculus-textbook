@@ -59,7 +59,7 @@ tangent slope.
 {"family": "quadratic", "a": 1, "h": 2}
 ```
 
-### Read the figure
+### Questions for the secant graph
 
 1. Approach $h=0$ from positive and negative values. Do the secant slopes
    approach the same number?
@@ -94,8 +94,4 @@ slopes disagree there.
 Corners, cusps, vertical tangents, and discontinuities are common reasons a
 derivative can fail to exist.
 
-## 5.6 What to carry forward
-
-The derivative is one idea with several interpretations: a limit of average
-rates, a tangent slope, and an instantaneous rate with units. The rules in
-the next section make this limit practical to compute.
+\n

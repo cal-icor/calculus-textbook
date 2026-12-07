@@ -21,7 +21,8 @@ $$
 $$
 
 The restriction $x\ne2$ remains because the original expression is undefined
-there. This distinction becomes essential when we study limits.
+there. The restriction matters later when we compare a function value with a
+limit.
 
 ```{warning}
 In general,
@@ -33,7 +34,7 @@ $\frac{x+2}{x}\ne2$. There is no factor of $x$ common to the entire numerator.
 Factoring reverses multiplication. The goal is to rewrite a sum as a product.
 Use this sequence:
 
-1. **Factor out the greatest common factor first.**  
+1. Factor out the greatest common factor first.
    For example,
    $6x^2-24=6(x^2-4)$.
 2. **Look for a familiar pattern.**  
@@ -87,20 +88,18 @@ $$
 |x-a|<r \quad\Longleftrightarrow\quad a-r<x<a+r.
 $$
 
-This distance interpretation will return in the precise definition of a
-limit.
+The precise definition of a limit uses this same idea of distance.
 
 ## Quick practice
 
-1. Factor $x^2-5x+6$.
-2. Simplify $\frac{x^2-9}{x-3}$ and state its domain restriction.
-3. Solve $|x-4|<2$.
-4. Explain why $\sqrt{x^2}=|x|$, not always $x$.
-
-```{dropdown} Answers
-1. $(x-2)(x-3)$
-2. $x+3$, with $x\ne3$
-3. $2<x<6$
-4. The principal square root is nonnegative; for example,
-   $\sqrt{(-3)^2}=3=|-3|$.
+```{anywidget} ../_widgets/knowledge_check.js
+{
+  "label": "Algebra practice",
+  "questions": [
+    {"type": "text", "prompt": "Factor x² − 5x + 6.", "placeholder": "(x − __)(x − __)", "accepted": ["(x-2)(x-3)", "(x-3)(x-2)"]},
+    {"type": "select", "prompt": "Simplify (x² − 9)/(x − 3) and keep the original restriction.", "options": [{"value": "a", "label": "x + 3, with x ≠ 3"}, {"value": "b", "label": "x + 3 for every real x"}, {"value": "c", "label": "x − 3, with x ≠ −3"}], "answer": "a"},
+    {"type": "select", "prompt": "Solve |x − 4| < 2.", "options": [{"value": "a", "label": "−2 < x < 2"}, {"value": "b", "label": "2 < x < 6"}, {"value": "c", "label": "x < 2 or x > 6"}], "answer": "b"},
+    {"type": "checkbox", "prompt": "Why is √(x²) = |x|? Select every correct statement.", "options": [{"value": "nonnegative", "label": "The principal square root is nonnegative."}, {"value": "example", "label": "For x = −3, √((-3)²) = 3."}, {"value": "always-x", "label": "√(x²) equals x for every real x."}], "answer": ["nonnegative", "example"]}
+  ]
+}
 ```

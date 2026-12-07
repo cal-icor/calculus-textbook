@@ -7,8 +7,11 @@ import { derivativeFor } from "../src/demos/derivative_rules.js";
 import { derivativeBehavior } from "../src/demos/derivative_signs.js";
 import { circlePoint } from "../src/demos/implicit_circle.js";
 import { bandContains } from "../src/demos/epsilon_delta.js";
+import { exponentialLogPoints } from "../src/demos/exponential_log.js";
+import { familyValue } from "../src/demos/function_families.js";
 import { transformedValue } from "../src/demos/function_transformations.js";
 import { inversePoint } from "../src/demos/inverse_explorer.js";
+import { answerIsCorrect } from "../src/demos/knowledge_check.js";
 import { ladderRates } from "../src/demos/related_rates_ladder.js";
 import { linearApproximation } from "../src/demos/linear_approximation.js";
 import { sampleNear } from "../src/demos/limit_explorer.js";
@@ -16,6 +19,7 @@ import { meanValuePoints } from "../src/demos/mean_value.js";
 import { rectangleModel } from "../src/demos/optimization_rectangle.js";
 import { riemannSum } from "../src/demos/riemann_sums.js";
 import { secantSlope } from "../src/demos/secant_tangent.js";
+import { squeezedValue } from "../src/demos/squeeze_theorem.js";
 import { substitutionExample } from "../src/demos/substitution.js";
 import { crossSectionArea, diskArea } from "../src/demos/volume_slices.js";
 
@@ -25,12 +29,38 @@ describe("function transformations", () => {
   });
 });
 
+describe("function family visualizer", () => {
+  it("evaluates exponential and periodic families", () => {
+    expect(familyValue("exponential", 3)).toBe(8);
+    expect(familyValue("sine", Math.PI / 2)).toBeCloseTo(2);
+  });
+});
+
+describe("exponential and logarithm visualizer", () => {
+  it("shows inverse points with swapped coordinates", () => {
+    expect(exponentialLogPoints("2", 3)).toEqual({
+      exponential: [3, 8],
+      logarithm: [8, 3],
+    });
+  });
+});
+
 describe("inverse explorer", () => {
   it("reflects points by swapping coordinates", () => {
     expect(inversePoint("linear", 2)).toEqual({
       original: [2, 5],
       reflected: [5, 2],
     });
+  });
+});
+
+describe("knowledge check", () => {
+  it("normalizes fill-in answers and checks checkbox sets", () => {
+    expect(answerIsCorrect({ accepted: ["x^2"] }, " x² ")).toBe(true);
+    expect(answerIsCorrect(
+      { type: "checkbox", answer: ["factor", "domain"] },
+      ["domain", "factor"],
+    )).toBe(true);
   });
 });
 
@@ -51,6 +81,14 @@ describe("epsilon delta explorer", () => {
 
   it("cannot fit a jump into a narrow band", () => {
     expect(bandContains("jump", 0.5, 0.01)).toBe(false);
+  });
+});
+
+describe("squeeze theorem explorer", () => {
+  it("keeps the oscillating function inside the absolute-value bounds", () => {
+    for (const x of [-0.5, -0.1, 0, 0.1, 0.5]) {
+      expect(Math.abs(squeezedValue(x))).toBeLessThanOrEqual(Math.abs(x) + 1e-12);
+    }
   });
 });
 

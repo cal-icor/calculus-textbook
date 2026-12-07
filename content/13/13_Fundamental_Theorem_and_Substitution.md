@@ -1,10 +1,9 @@
 (fundamental-theorem-and-substitution)=
 # 13. Fundamental Theorem and Substitution
 
-The Fundamental Theorem of Calculus explains why derivatives and integrals
-are inverse processes. It turns limits of sums into antiderivative
-calculations and accumulation functions into ordinary functions we can
-differentiate.
+The Fundamental Theorem of Calculus connects derivatives and integrals. Part
+II evaluates a definite integral with $F(b)-F(a)$; Part I says that
+differentiating $\int_a^x f(t)\,dt$ gives $f(x)$.
 
 ## 13.1 Accumulation functions
 
@@ -26,7 +25,7 @@ letter would not change the function $A$.
 {"family": "linear", "x": 2}
 ```
 
-### Read the figure
+### Questions for the accumulation graph
 
 1. Move the endpoint through a region where $f$ is positive. How does $A$
    change?
@@ -183,15 +182,11 @@ $u=x^2$ back, and then use the original bounds.
 {"example": "cosine", "showBounds": true}
 ```
 
-### Read the substitution
+### Check the substitution
 
 1. Identify the inner expression before revealing $du$.
 2. Track which factor of the original integrand becomes $du$.
 3. For a definite integral, verify that both transformed bounds are
    $u$-values before evaluating.
 
-## 13.6 What to carry forward
-
-The theorem connects local rate and global accumulation. Substitution extends
-that connection to composite functions by recognizing the chain rule in
-reverse.
+\n

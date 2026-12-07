@@ -1,9 +1,9 @@
 (related-rates-and-extrema)=
 # 8. Related Rates and Extrema
 
-Derivatives become modeling tools when several changing quantities are tied
-together by one equation. They also identify candidates for the largest and
-smallest values a continuous function can attain.
+When several quantities change together, one equation links their rates.
+Derivatives also identify candidates for the largest and smallest values of a
+continuous function.
 
 ## 8.1 A related-rates model
 
@@ -33,14 +33,14 @@ the wall.
 {"length": 10, "x": 6, "dxdt": 1}
 ```
 
-### Read the figure
+### Questions for the related-rates model
 
 1. Keep $\frac{dx}{dt}$ fixed and move the foot away from the wall. Why does
    the top descend faster?
 2. What happens to $\frac{dy}{dt}$ as the ladder approaches the ground?
 3. Which quantity is constant, and where was that fact used?
 
-## 8.2 A reliable setup process
+## 8.2 Setting up a related-rates problem
 
 For a related-rates problem:
 
@@ -87,7 +87,7 @@ $L(x)$.
 {"family": "square_root", "a": 4, "x": 4.5}
 ```
 
-### Read the approximation
+### Check the approximation
 
 1. Move $x$ toward $a$. How does the error change?
 2. Compare a concave-up function with a concave-down function. Does the
@@ -131,9 +131,4 @@ Checking only where $f'(x)=0$ can miss an endpoint extremum or a point where
 the derivative does not exist.
 ```
 
-## 8.6 What to carry forward
-
-Related rates translate a changing situation into an equation before any
-calculus occurs. Extrema problems similarly begin with domain and continuity
-before derivative calculations. In both settings, setup controls the meaning
-of the answer.
+\n

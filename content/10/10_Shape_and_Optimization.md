@@ -1,9 +1,8 @@
 (shape-and-optimization)=
 # 10. Shape and Optimization
 
-Derivatives translate a formula into geometric information. The first
-derivative tracks direction of change; the second derivative tracks how that
-change itself evolves.
+$f'$ tells us where $f$ rises or falls. $f''$ tells us whether the graph bends
+up or down.
 
 ## 10.1 Increasing, decreasing, and critical numbers
 
@@ -35,7 +34,7 @@ Explore how the signs of $f'$ and $f''$ correspond to motion along a graph.
 {"family": "cubic", "x": -1}
 ```
 
-### Read the figure
+### Questions for the sign chart
 
 1. Find a point where $f'=0$ but there is no local extremum.
 2. Locate each concavity change and verify it on both sides.
@@ -78,7 +77,7 @@ to one independent variable. Differentiating an objective that still has two
 independent-looking variables does not yet describe motion along the
 constraint.
 
-A reliable process is:
+Use this order:
 
 1. name the objective quantity;
 2. write a constraint relating the variables;
@@ -118,7 +117,7 @@ The square $10\times10$ gives the absolute maximum area.
 {"perimeter": 40, "width": 6}
 ```
 
-### Read the model
+### Check the optimization model
 
 1. Move the width and watch the constraint determine the length.
 2. Compare the geometric rectangle with the point on the objective graph.
@@ -130,8 +129,4 @@ Do not begin by differentiating. First decide what is changing, what is
 fixed, what is being optimized, and which choices are physically possible.
 ```
 
-## 10.6 What to carry forward
-
-Derivative signs explain shape; optimization adds a model and a feasible
-domain. A critical number is only a candidate until its surrounding signs or
-competing endpoint values have been checked.
+\n

@@ -60,7 +60,7 @@ function render({ model, el }) {
   return withCleanup(el, (signal) => {
     const style = htmlElement("style", {
       text: `${widgetStyles}
-        .dr-map { display: grid; gap: .7rem; align-content: center; min-height: 280px; }
+        .dr-map { display: grid; gap: .7rem; align-content: start; }
         .dr-expression { font-size: 1.45rem; font-weight: 750; text-align: center; }
         .dr-layer { padding: .75rem 1rem; border: 1px solid var(--cw-border); border-radius: 8px; }
         .dr-layer strong { display: block; color: var(--cw-blue); }
@@ -84,9 +84,11 @@ function render({ model, el }) {
     select.value = RULE_EXAMPLES[model.get("example")] ? model.get("example") : "chain";
     label.append(select);
     const reveal = htmlElement("button", { type: "button", text: "Reveal derivative" });
+    const play = htmlElement("button", { type: "button", text: "Play steps" });
     const explanation = htmlElement("div", { class: "cw-readout", "aria-live": "polite" });
     panel.append(
       label,
+      play,
       reveal,
       explanation,
       htmlElement("p", {
@@ -96,12 +98,14 @@ function render({ model, el }) {
     );
 
     let revealed = false;
+    let visibleLayers = RULE_EXAMPLES[select.value].structure.length;
+    let playback = null;
     const update = () => {
       const example = RULE_EXAMPLES[select.value];
       map.replaceChildren(
         htmlElement("div", { class: "dr-expression", text: example.label.split(": ")[1] }),
       );
-      for (const [index, layer] of example.structure.entries()) {
+      for (const [index, layer] of example.structure.slice(0, visibleLayers).entries()) {
         const structured = typeof layer === "object";
         map.append(
           htmlElement("div", { class: "dr-arrow", text: index === 0 ? "outer structure" : "then inspect inside" }),
@@ -122,6 +126,8 @@ function render({ model, el }) {
       reveal.textContent = revealed ? "Hide derivative" : "Reveal derivative";
       explanation.textContent = revealed
         ? example.explanation
+        : visibleLayers < example.structure.length
+          ? `Step ${visibleLayers + 1} will expose the next function layer.`
         : `Start with: ${
           typeof example.structure[0] === "object"
             ? example.structure[0].text
@@ -130,13 +136,50 @@ function render({ model, el }) {
     };
 
     select.addEventListener("change", () => {
+      if (playback !== null) clearInterval(playback);
+      playback = null;
       revealed = false;
+      visibleLayers = RULE_EXAMPLES[select.value].structure.length;
+      play.disabled = false;
+      reveal.disabled = false;
       update();
     }, { signal });
     reveal.addEventListener("click", () => {
       revealed = !revealed;
       update();
     }, { signal });
+    play.addEventListener("click", () => {
+      if (playback !== null) clearInterval(playback);
+      const example = RULE_EXAMPLES[select.value];
+      revealed = false;
+      visibleLayers = 0;
+      play.disabled = true;
+      reveal.disabled = true;
+      update();
+      if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        visibleLayers = example.structure.length;
+        revealed = true;
+        play.disabled = false;
+        reveal.disabled = false;
+        update();
+        return;
+      }
+      playback = setInterval(() => {
+        if (visibleLayers < example.structure.length) {
+          visibleLayers += 1;
+        } else {
+          revealed = true;
+          clearInterval(playback);
+          playback = null;
+          play.disabled = false;
+          reveal.disabled = false;
+        }
+        update();
+      }, 750);
+    }, { signal });
+    signal.addEventListener("abort", () => {
+      if (playback !== null) clearInterval(playback);
+    }, { once: true });
     layout.append(map, panel);
     shell.append(layout);
     el.append(style, shell);

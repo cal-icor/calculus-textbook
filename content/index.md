@@ -7,15 +7,13 @@ interactive demonstrations that run directly in the browser.
 ## How to use this book
 
 1. Read each section and work through the examples with pencil and paper.
-2. Use the interactive activities to test predictions, not just to reveal
-   answers.
+2. Make a prediction in each interactive activity, then check it.
 3. Use the checks for understanding to decide what to revisit.
 4. Record questions and bring them to class, office hours, or study group.
 
 ```{important}
-Interactive activities in this book are **kernel-free**. You do not need to
-start Python or run a notebook cell; the activity should work as soon as the
-page loads.
+The interactive activities run in your browser. You do not need to start
+Python or run a notebook cell.
 ```
 
 ## Course sequence

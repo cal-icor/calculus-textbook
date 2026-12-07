@@ -1,9 +1,9 @@
 (area-and-volume)=
 # 15. Area and Volume
 
-Integration models a three-dimensional object by adding contributions from
-thin slices. The difficult part is usually geometric: identifying a typical
-slice and expressing its size in one variable.
+Volume is the sum of thin slices, and each slice needs a cross-sectional area.
+Most setup errors happen while choosing the slice direction and expressing
+its dimensions in one variable.
 
 ## 15.1 Area between curves
 
@@ -90,7 +90,7 @@ rotated solid, and the integral.
 {"family": "line", "x": 1}
 ```
 
-### Read the figure
+### Questions for the volume model
 
 1. Move the slice. Which dimension becomes the disk radius?
 2. Why is the radius squared in the volume integrand?
@@ -155,8 +155,4 @@ $$
 
 The units are cubic because cross-sectional area is multiplied by thickness.
 
-## 15.7 What to carry forward
-
-Area and volume formulas are not separate facts to memorize. Both come from
-adding thin pieces: height times width for area, and cross-sectional area
-times thickness for volume.
+\n

@@ -14,7 +14,8 @@ $$
 (\cos\theta,\sin\theta).
 $$
 
-This one picture connects angles, coordinates, signs, and periodic behavior.
+The point $(\cos\theta,\sin\theta)$ connects the angle to its coordinates,
+signs, and periodic behavior.
 
 ## Degrees and radians
 
@@ -65,7 +66,22 @@ the circle to test your prediction.
 {"angle": 45}
 ```
 
-### Questions to investigate
+## Trigonometric function graphs
+
+As $\theta$ moves around the circle, its vertical coordinate traces
+$\sin\theta$ and its horizontal coordinate traces $\cos\theta$. Both repeat
+after $2\pi$ radians. Since
+$\tan\theta=\frac{\sin\theta}{\cos\theta}$, tangent repeats after $\pi$ and is
+undefined wherever $\cos\theta=0$.
+
+```{figure} ../images/trig-functions.svg
+:alt: Graphs of sine and cosine from negative two pi to two pi, followed by tangent from negative pi to pi with breaks at negative pi over two and pi over two.
+:width: 100%
+
+Sine, cosine, and tangent over their common reference intervals.
+```
+
+### Practice questions
 
 1. What changes and what stays the same when $\theta$ becomes
    $\theta+2\pi$?
