@@ -80,9 +80,15 @@ function render({ model, el }) {
   const style = element("style", {
     text: `
       .uc-shell {
-        color: var(--pst-color-text-base, #172033);
-        background: var(--pst-color-background, #fff);
-        border: 1px solid var(--pst-color-border, #d8dee9);
+        --uc-ink: #172033;
+        --uc-muted: #566070;
+        --uc-background: #fff;
+        --uc-border: #d8dee9;
+        --uc-control-background: #fff;
+        --uc-control-border: #9aa7b8;
+        color: var(--uc-ink);
+        background: var(--uc-background);
+        border: 1px solid var(--uc-border);
         border-radius: 12px;
         padding: 1rem;
         font-family: var(--pst-font-family-base, system-ui, sans-serif);
@@ -104,17 +110,21 @@ function render({ model, el }) {
       .uc-readout { background: color-mix(in srgb, #2f6fdb 7%, transparent); border-radius: 8px; padding: .75rem; line-height: 1.65; }
       .uc-readout strong { font-variant-numeric: tabular-nums; }
       .uc-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
-      .uc-buttons button { border: 1px solid #9aa7b8; border-radius: 6px; padding: .35rem .2rem; background: var(--pst-color-background, white); color: inherit; cursor: pointer; }
+      .uc-buttons button { border: 1px solid var(--uc-control-border); border-radius: 6px; padding: .35rem .2rem; background: var(--uc-control-background); color: inherit; cursor: pointer; }
       .uc-buttons button:hover { border-color: #2f6fdb; background: color-mix(in srgb, #2f6fdb 10%, transparent); }
       .uc-buttons button:focus-visible, .uc-slider:focus-visible { outline: 3px solid #f0a202; outline-offset: 2px; }
-      .uc-help { margin: 0; color: var(--pst-color-text-muted, #566070); font-size: .9rem; }
+      .uc-help { margin: 0; color: var(--uc-muted); font-size: .9rem; }
       @media (max-width: 700px) {
         .uc-layout { grid-template-columns: 1fr; }
         .uc-plot { min-height: 280px; }
       }
-      @media (prefers-color-scheme: dark) {
-        .uc-shell { color: #e8edf5; background: #151b26; border-color: #3a4658; }
-        .uc-buttons button { background: #202938; border-color: #617087; }
+      :host-context(.dark) .uc-shell {
+        --uc-ink: #e8edf5;
+        --uc-muted: #b4c0d0;
+        --uc-background: #151b26;
+        --uc-border: #3a4658;
+        --uc-control-background: #202938;
+        --uc-control-border: #617087;
       }
     `,
   });

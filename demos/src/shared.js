@@ -26,9 +26,13 @@ export const widgetStyles = `
     --cw-ink: #172033;
     --cw-muted: #566070;
     --cw-border: #cbd5e1;
-    color: var(--pst-color-text-base, var(--cw-ink));
-    background: var(--pst-color-background, #fff);
-    border: 1px solid var(--pst-color-border, var(--cw-border));
+    --cw-background: #fff;
+    --cw-control-background: #fff;
+    --cw-control-border: #8c9aac;
+    --cw-grid-color: #d8e0ea;
+    color: var(--cw-ink);
+    background: var(--cw-background);
+    border: 1px solid var(--cw-border);
     border-radius: 12px;
     padding: 1rem;
     min-width: 0;
@@ -38,11 +42,11 @@ export const widgetStyles = `
   .cw-toolbar { display: flex; justify-content: flex-end; margin-bottom: .35rem; }
   .cw-expand {
     min-height: 2.2rem;
-    border: 1px solid #8c9aac;
+    border: 1px solid var(--cw-control-border);
     border-radius: 6px;
     padding: .35rem .65rem;
     color: inherit;
-    background: var(--pst-color-background, #fff);
+    background: var(--cw-control-background);
     font: inherit;
     font-weight: 650;
     cursor: pointer;
@@ -59,7 +63,7 @@ export const widgetStyles = `
     overflow: auto;
     border-radius: 0;
     padding: 1.5rem;
-    background: var(--pst-color-background, #fff);
+    background: var(--cw-background);
   }
   .calc-widget.cw-expanded {
     position: fixed;
@@ -78,11 +82,11 @@ export const widgetStyles = `
   .cw-panel label { display: grid; gap: .3rem; font-weight: 650; }
   .cw-panel select, .cw-panel button {
     min-height: 2.4rem;
-    border: 1px solid #8c9aac;
+    border: 1px solid var(--cw-control-border);
     border-radius: 6px;
     padding: .4rem .55rem;
     color: inherit;
-    background: var(--pst-color-background, #fff);
+    background: var(--cw-control-background);
     font: inherit;
     max-width: 100%;
   }
@@ -96,7 +100,7 @@ export const widgetStyles = `
   }
   .cw-plot { width: 100%; min-height: 320px; overflow: hidden; }
   .cw-axis { stroke: #8190a5; stroke-width: 1.25; }
-  .cw-grid { stroke: #d8e0ea; stroke-width: .7; }
+  .cw-grid { stroke: var(--cw-grid-color); stroke-width: .7; }
   .cw-base { fill: none; stroke: #8190a5; stroke-width: 2; stroke-dasharray: 6 5; }
   .cw-curve { fill: none; stroke: var(--cw-blue); stroke-width: 3; }
   .cw-accent { fill: none; stroke: var(--cw-red); stroke-width: 2.5; }
@@ -111,7 +115,7 @@ export const widgetStyles = `
     line-height: 1.55;
     font-variant-numeric: tabular-nums;
   }
-  .cw-help { margin: 0; color: var(--pst-color-text-muted, var(--cw-muted)); font-size: .9rem; }
+  .cw-help { margin: 0; color: var(--cw-muted); font-size: .9rem; }
   .cw-row { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: center; }
   @container (max-width: 650px) {
     .cw-layout { grid-template-columns: 1fr; }
@@ -121,18 +125,15 @@ export const widgetStyles = `
     .cw-layout { grid-template-columns: 1fr; }
     .cw-plot { min-height: 280px; }
   }
-  @media (prefers-color-scheme: dark) {
-    .calc-widget {
-      --cw-blue-soft: #1d3148;
-      --cw-ink: #e8edf5;
-      --cw-muted: #b4c0d0;
-      --cw-border: #3a4658;
-      background: #151b26;
-    }
-    .cw-grid { stroke: #303c4e; }
-    .cw-panel select, .cw-panel button { background: #202938; border-color: #617087; }
-    .cw-expand { background: #202938; border-color: #617087; }
-    .calc-widget:fullscreen, .calc-widget.cw-expanded { background: #151b26; }
+  :host-context(.dark) .calc-widget {
+    --cw-blue-soft: #1d3148;
+    --cw-ink: #e8edf5;
+    --cw-muted: #b4c0d0;
+    --cw-border: #3a4658;
+    --cw-background: #151b26;
+    --cw-control-background: #202938;
+    --cw-control-border: #617087;
+    --cw-grid-color: #303c4e;
   }
 `;
 

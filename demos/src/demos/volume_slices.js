@@ -32,7 +32,7 @@ function render({ model, el }) {
         .vs-region { fill: color-mix(in srgb, var(--cw-blue) 18%, transparent); stroke: var(--cw-blue); stroke-width: 2.5; }
         .vs-slice { stroke: var(--cw-red); stroke-width: 5; }
         .vs-disk, .vs-shape { fill: color-mix(in srgb, var(--cw-green) 24%, transparent); stroke: var(--cw-green); stroke-width: 3; }
-        .vs-hole { fill: var(--pst-color-background, white); stroke: var(--cw-green); stroke-width: 2; }
+        .vs-hole { fill: var(--cw-background); stroke: var(--cw-green); stroke-width: 2; }
       `,
     });
     const shell = htmlElement("section", {

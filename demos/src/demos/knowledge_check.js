@@ -40,11 +40,11 @@ function render({ model, el }) {
           box-sizing: border-box;
           width: 100%;
           min-height: 2.5rem;
-          border: 1px solid #8c9aac;
+          border: 1px solid var(--cw-control-border);
           border-radius: 6px;
           padding: .45rem .6rem;
           color: inherit;
-          background: var(--pst-color-background, #fff);
+          background: var(--cw-control-background);
           font: inherit;
         }
         .qz-options { display: grid; gap: .45rem; }
@@ -54,11 +54,11 @@ function render({ model, el }) {
         .qz-list + .qz-actions { margin-top: 1rem; }
         .qz-actions button {
           min-height: 2.35rem;
-          border: 1px solid #8c9aac;
+          border: 1px solid var(--cw-control-border);
           border-radius: 6px;
           padding: .4rem .7rem;
           color: inherit;
-          background: var(--pst-color-background, #fff);
+          background: var(--cw-control-background);
           font: inherit;
           font-weight: 650;
           cursor: pointer;
@@ -67,12 +67,6 @@ function render({ model, el }) {
         .qz-feedback:empty { display: none; }
         .qz-correct { color: var(--cw-green); }
         .qz-incorrect { color: var(--cw-red); }
-        @media (prefers-color-scheme: dark) {
-          .qz-controls select, .qz-controls input[type="text"], .qz-actions button {
-            background: #202938;
-            border-color: #617087;
-          }
-        }
       `,
     });
     const shell = htmlElement("section", {
